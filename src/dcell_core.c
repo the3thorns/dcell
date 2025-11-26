@@ -15,7 +15,7 @@ void dcell_build(struct DCellRegistry *registry, int* pref, int level) {
         for (int i = 0; i < registry->params.n; i++) {
             pref[0] = i;
             printf("PART I: Connect ");
-            dcell_print_tuple_reversed(max_k, pref);
+            dcell_print_tuple_reversed(registry, pref);
             printf(" to its switch\n");
         }
         pref[0] = -1;
@@ -37,11 +37,11 @@ void dcell_build(struct DCellRegistry *registry, int* pref, int level) {
             printf("\tPART III: Connect ");
             pref[level] = i;
             pref[level - 1] = uid_1;
-            dcell_print_tuple_reversed(max_k, pref);
+            dcell_print_tuple_reversed(registry, pref);
             printf(" with ");
             pref[level] = j;
             pref[level - 1] = uid_2;
-            dcell_print_tuple_reversed(max_k, pref);
+            dcell_print_tuple_reversed(registry, pref);
             printf("\n");
             pref[level] = -1;
             pref[level - 1] = -1;

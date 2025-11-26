@@ -68,7 +68,22 @@ void dcell_uuid_to_tuple(struct DCellRegistry *registry, int level, int uuid, in
     tuple[0] = remainder;
 }
 
-void print_registry(struct DCellRegistry *registry) {
+int dcell_get_common_prefix(struct DCellRegistry *registry, int* src, int* dst) {
+    int max_k = registry->params.max_k;
+
+    int m = 0; // Length of the common prefix
+    for (int i = max_k; i >= 0; i++) {
+        if (src[i] == dst[i]) {
+            m++;
+        } else {
+            break;
+        }
+    }
+    
+    return m;
+}
+
+void dcell_print_registry(struct DCellRegistry *registry) {
     printf("== REGISTRY ==\n");
     printf("\t- n: %d\n\t- max_k: %d\n", registry->params.n, registry->params.max_k);
 
@@ -86,7 +101,8 @@ void print_registry(struct DCellRegistry *registry) {
     printf("]\n");
 }
 
-void dcell_print_tuple(int max_k, int* tuple) {
+void dcell_print_tuple(struct DCellRegistry *registry, int* tuple) {
+    int max_k = registry->params.max_k;
     printf("[");
     for (int i = 0; i < max_k; i++) {
         printf("%d, ",tuple[i]);
@@ -94,7 +110,8 @@ void dcell_print_tuple(int max_k, int* tuple) {
     printf("%d]", tuple[max_k]);
 }
 
-void dcell_print_tuple_reversed(int max_k, int* tuple) {
+void dcell_print_tuple_reversed(struct DCellRegistry *registry, int* tuple) {
+    int max_k = registry->params.max_k;
     printf("[");
     for (int i = max_k; i > 0; i--) {
         printf("%d, ",tuple[i]);
@@ -102,7 +119,8 @@ void dcell_print_tuple_reversed(int max_k, int* tuple) {
     printf("%d]", tuple[0]);
 }
 
-void dcell_invalidate_tuple(int max_k, int* tuple) {
+void dcell_invalidate_tuple(struct DCellRegistry *registry, int* tuple) {
+    int max_k = registry->params.max_k;
     for (int i = 0; i <= max_k; i++) {
         tuple[i] = -1;
     }

@@ -21,23 +21,25 @@ int dcell_tuple_to_uuid(struct DCellRegistry *registry, int level, int *tuple);
  */
 void dcell_uuid_to_tuple(struct DCellRegistry *registry, int level, int uuid, int *tuple);
 
-void print_registry(struct DCellRegistry *registry);
+int dcell_get_common_prefix(struct DCellRegistry *registry, int* src, int* dst);
+
+void dcell_print_registry(struct DCellRegistry *registry);
 
 /**
  * @arg int max_k: Max depth level. Tuples have length of max_k + 1
  * @arg int *tuple: Pointer to a tuple
  */
-void dcell_print_tuple(int max_k, int* tuple);
+void dcell_print_tuple(struct DCellRegistry *registry, int* tuple);
 
 
 /**
  * The same as print_tuple but its elements are displayed in reverse
  */
-void dcell_print_tuple_reversed(int max_k, int* tuple);
+void dcell_print_tuple_reversed(struct DCellRegistry *registry, int* tuple);
 
 /**
  * Sets all the elements of a tuple to -1
  */
-void dcell_invalidate_tuple(int max_k, int* tuple);
+void dcell_invalidate_tuple(struct DCellRegistry *registry, int* tuple);
 
 #endif

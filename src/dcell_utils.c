@@ -26,6 +26,19 @@ void dcell_init(struct DCellRegistry *registry, int n, int max_k) {
     }
 }
 
+void dcell_free(struct DCellRegistry *registry) {
+    free(registry->params.t);
+    free(registry->params.g);
+}
+
+int* dcell_malloc_tuple(struct DCellRegistry *registry) {
+    return (int*) malloc(sizeof(int) * (registry->params.max_k + 1));
+}
+
+void dcell_free_tuple(int *tuple) {
+    free(tuple);
+}
+
 int dcell_tuple_to_uuid(struct DCellRegistry *registry, int level, int *tuple) {
     int max_k = registry->params.max_k;
 
@@ -71,4 +84,26 @@ void print_registry(struct DCellRegistry *registry) {
         printf("%d, ", registry->params.g[i]);
     }
     printf("]\n");
+}
+
+void dcell_print_tuple(int max_k, int* tuple) {
+    printf("[");
+    for (int i = 0; i < max_k; i++) {
+        printf("%d, ",tuple[i]);
+    }
+    printf("%d]", tuple[max_k]);
+}
+
+void dcell_print_tuple_reversed(int max_k, int* tuple) {
+    printf("[");
+    for (int i = max_k; i > 0; i--) {
+        printf("%d, ",tuple[i]);
+    }
+    printf("%d]", tuple[0]);
+}
+
+void dcell_invalidate_tuple(int max_k, int* tuple) {
+    for (int i = 0; i <= max_k; i++) {
+        tuple[i] = -1;
+    }
 }

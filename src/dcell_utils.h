@@ -5,6 +5,12 @@
 
 void dcell_init(struct DCellRegistry *registry, int n, int max_k);
 
+void dcell_free(struct DCellRegistry *registry);
+
+int* dcell_malloc_tuple(struct DCellRegistry *registry);
+
+void dcell_free_tuple(int *tuple);
+
 /**
  * The level arg must be lower than max_k
  */
@@ -16,5 +22,22 @@ int dcell_tuple_to_uuid(struct DCellRegistry *registry, int level, int *tuple);
 void dcell_uuid_to_tuple(struct DCellRegistry *registry, int level, int uuid, int *tuple);
 
 void print_registry(struct DCellRegistry *registry);
+
+/**
+ * @arg int max_k: Max depth level. Tuples have length of max_k + 1
+ * @arg int *tuple: Pointer to a tuple
+ */
+void dcell_print_tuple(int max_k, int* tuple);
+
+
+/**
+ * The same as print_tuple but its elements are displayed in reverse
+ */
+void dcell_print_tuple_reversed(int max_k, int* tuple);
+
+/**
+ * Sets all the elements of a tuple to -1
+ */
+void dcell_invalidate_tuple(int max_k, int* tuple);
 
 #endif

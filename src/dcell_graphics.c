@@ -44,3 +44,7 @@ void dcellg_build(struct DCellRegistry *registry, Vector2 center, double radius,
         point = rotate_vector(center, point, sa_cos[max_k - 1], sa_sin[max_k - 1]);
     }
 }
+
+void dcellg_connect() {
+
+}

@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 
 void dcell_init(struct DCellRegistry *registry, int n, int max_k) {
 
@@ -12,6 +13,12 @@ void dcell_init(struct DCellRegistry *registry, int n, int max_k) {
     registry->params.t = (int*)malloc(sizeof(int) * (max_k + 1));
     registry->params.g = (int*)malloc(sizeof(int) * max_k);
 
+    // Init graphics
+    registry->graphics.step_angle_array = (double*) malloc(sizeof(double) * max_k);
+    registry->graphics.cos_array = (double*) malloc(sizeof(double) * max_k);
+    registry->graphics.sin_array = (double*) malloc(sizeof(double) * max_k);
+
+    // Calculate params
     int t_i = n;
     int g_i = n + 1;
     for (int i = 0; i <= max_k; i++) {
@@ -19,16 +26,32 @@ void dcell_init(struct DCellRegistry *registry, int n, int max_k) {
         registry->params.t[i] = t_i;
         g_i = t_i + 1;
         t_i = g_i * t_i;
-        
+
         if (i < max_k) {
             registry->params.g[i] = g_i;
         }
+    }
+
+    // Calculate graphics
+    // Step angle is calculated and sin and cos of step angle is memoized
+    for (int i = max_k - 1; i >= 0; i--) {
+        double step_angle = 360 / (double)registry->params.g[i] * PI / (double)180;
+        registry->graphics.cos_array[i] = cos(step_angle);
+        registry->graphics.sin_array[i] = sin(step_angle);
     }
 }
 
 void dcell_free(struct DCellRegistry *registry) {
     free(registry->params.t);
+    registry->params.t = NULL;
     free(registry->params.g);
+    registry->params.g = NULL;
+    free(registry->graphics.cos_array);
+    registry->graphics.cos_array = NULL;
+    free(registry->graphics.sin_array);
+    registry->graphics.sin_array = NULL;
+    free(registry->graphics.step_angle_array);
+    registry->graphics.step_angle_array = NULL;
 }
 
 int* dcell_malloc_tuple(struct DCellRegistry *registry) {
@@ -79,7 +102,7 @@ int dcell_get_common_prefix(struct DCellRegistry *registry, int* src, int* dst) 
             break;
         }
     }
-    
+
     return m;
 }
 
